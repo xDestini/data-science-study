@@ -1,0 +1,136 @@
+Apuntes para data science:
+
+para descargar algun recurso de una url usando wget:  wget -O grades1.csv https://raw.githubusercontent.com/MicrosoftDocs/mslearn-introduction-to-machine-learning/main/Data/ml-basics/grades.csv
+
+
+Librerias a utilizar: Pandas y matplotlib...
+
+------------------------------------------------------------------------
+
+Numpy: se pueden crear vectores y matrices de gran tamaño, y es posible realizar operaciones matematicas de alto nivel para trabajar en conjunto.
+
+"import numpy as np"
+
+Como crear un array en numpy: grades = np.array(data) la gran diferencia entre un array creado en numpy de python es que con estas puedes 
+
+Al tener una lista creada con np a diferencia con una array[] python esta la puedes mulitiplicar por 2 facilmente: print (type(grades),'x 2:', grades * 2)
+
+Se puede obtener la forma del array con el metodo shape de la siguiente forma: grades.shape() este debe devolver si es un matriz linea o dos lineas etc. (22 --> numero de objetos,) o (2 --> array de 2 dimensaiones, 22 --> con 22 datos)
+
+Se puede obtener el elemento deseado por su posición: grades[0]
+
+Promedio: grades.mean()
+
+Unir 2 arrays: study_hours = [10.0,11.5,9.0,16.0,9.25,1.0,11.5,9.0,8.5,14.5,15.5,
+               13.75,9.0,8.0,15.5,8.0,9.0,6.0,10.0,12.0,12.5,12.0]
+
+# Create a 2D array (an array of arrays)
+student_data = np.array([study_hours, grades])
+
+para visualizar la data del primer elemento de su primera posición ---> student_data[0][0]
+
+avg_study = student_data[0].mean()
+avg_grade = student_data[1].mean()
+
+print('Average study hours: {:.2f}\nAverage grade: {:.2f}'.format(avg_study, avg_grade))
+
+-------------------------------------------------------------------------
+
+Pandas: con este creamos los data frames para visualizar los datos de forma mas organizaada y graficamente.
+Los comandos mas utiles con el que se empezara son los siguiente:
+
+"import pandas as pd"
+
+result = pd.DataFrame({
+	'Name' /* ---> nombre o identificador de la columna*/: ['Dan', 'Joann', 'Pedro', 'Rosie', 'Ethan', 'Vicky', 'Frederic', 'Jimmie', 
+                                     'Rhonda', 'Giovanni', 'Francesca', 'Rajab', 'Naiyana', 'Kian', 'Jenny',
+                                     'Jakeem','Helena','Ismat','Anila','Skye','Daniel','Aisha'],
+        'StudyHours':student_data[0],
+        'Grade':student_data[1]
+})
+
+encontrar un dato por la posición indexada: df_students.loc[5] ---> devuelve 6 valores
+
+para obtener los valores en un rango es especifico --> df_students.loc[0:5] --> los valores desde la posicion 0 al 5
+
+para devolver por el numero exacto de valores se utiliza el metodo iloc ---> df_students.iloc[0:5]
+
+tambien puedes obtener unicamente las columnas que requieras y por su posicion en el array --> df_students.iloc[0:5,[1,2]] puede ser un unico elemento o un array de elementos.
+
+Como se puede ver el segundo parametro sirve para definir la columna que quieres y por ende tambien se puede utilizar de la siguiente forma: df_students.loc[0,'Grade'] lo cual devolvera la columna Grade del primer elemento del dataframe dfstudents
+
+para devolver toda las columnas de un usuario conocemos que se puede buscar por indexacion o por orden para actualmente tambien puedes hacer por su valor de la siguiente forma: df_students.loc[df_students['Name']=='Aisha'] o df_students[df_students['Name']=='Aisha'] como si fuera un array sin especificar el .loc.
+
+tambien existe otro metodo llamado query el cual realiza la misma funcion como e anterior: df_students.query('Name=="Aisha"')
+
+df_students[df_students.Name == 'Aisha'] otro ejemplo que realiza exactemente lo mismo
+
+
+para leer un archivo externo en excel --> df_students = pd.read_csv('grades.csv',delimiter=',',header='infer')
+
+para mostrarlo > df_students.head() --> muestra unos cuantos datos
+
+muestra true si encuentra datos vacios --> df_students.isnull()
+
+muestra el numero de datos por columna que les haga falta datos --> df_students.isnull().sum()
+
+para mostrar los datos que tenga null ocupamos lo anterior para buscar datos mas la funcion isnull: df_students[df_students.isnull().any(axis=1)]
+
+para rellanar los datos que hagan falta podemos utilizar el metodo fillna: df_students.StudyHours = df_students.StudyHours.fillna(df_students.StudyHours.mean()) y podemos hacerlo con la media de los datos actuales.
+
+para borrar los datos que vengan vacios podemos hacerlo de la siguiente forma: df_students = df_students.dropna(axis=0, how='any')
+
+filtrar con una condicional: df_students[df_students.StudyHours > mean_study]
+
+filtrado concatenado: df_students[df_students.StudyHours > mean_study] se filtra por el numero de hora estudiadas superior a la media y obtener el promedio de su calificacion de esos estudiantes.
+
+crear series en panda para definir un grado de aceptacion y agregarlo como columna: passes  = pd.Series(df_students['Grade'] >= 60)
+df_students = pd.concat([df_students // nombre del arregla, passes.rename("Pass")// nombre de la columna a agregar], axis=1 // posicion)
+
+agrupar los estudiantes: print(df_students.groupby(df_students.Pass).Name.count())
+
+agrupar y luego sacar los promedios de dos columnas = print(df_students.groupby(df_students.Pass)[['StudyHours', 'Grade']].mean())
+
+realizar un sort por su grado de forma descendente = df_students = df_students.sort_values('Grade', ascending=False)
+
+
+-------------------------------------------------------------------------
+
+Matplotlib:
+
+para crear una grafica debemos usar los siguientes metodos:
+
+plt.bar(x=df_students.Name, height=df_students.Grade) --> define la variable x y su altura height con los valores que se tomaran en cuenta
+
+
+plt.show() -- para mostrar
+
+
+Customizar la grafica:
+
+plt.title('Student Grades') -- titulo general
+plt.xlabel('Student')
+plt.ylabel('Grade')
+plt.grid(color='#95a5a6', linestyle='--', linewidth=5, axis='y', alpha=0.7) -- separaciones
+plt.xticks(rotation=90) -- rotacion de valores de x
+
+** crear el ambiente o el contenedor personalizado
+# Create a Figure
+fig = plt.figure(figsize=(10,10))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
